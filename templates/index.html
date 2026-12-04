@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered email and spam risk detection">
+    <title>EmailGuard AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🛡️ EmailGuard AI</div>
+        <div class="header-label">AI Innovation Challenge</div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <span class="tag">AI-Powered Cybersecurity</span>
+
+            <h1>Think Before You Trust.</h1>
+
+            <p>
+                Detect suspicious email addresses, potential scams,
+                spam and phishing threats with intelligent risk analysis.
+            </p>
+        </section>
+
+        <div class="scanner-container">
+
+            <div class="tabs">
+                <button class="tab active" id="emailTab">
+                    Email Address Scanner
+                </button>
+
+                <button class="tab" id="messageTab">
+                    AI Message Scanner
+                </button>
+            </div>
+
+            <section id="emailScanner">
+
+                <h2>Verify an Email Address</h2>
+
+                <p>Enter an email address to analyze its potential risk.</p>
+
+                <form id="emailForm">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                        maxlength="254"
+                        required
+                    >
+
+                    <button type="submit" class="scan-button">
+                        Scan Email Address
+                    </button>
+
+                </form>
+
+                <div id="emailResult" class="result" hidden></div>
+
+            </section>
+
+            <section id="messageScanner" hidden>
+
+                <h2>AI Spam and Scam Detection</h2>
+
+                <p>Analyze suspicious email messages using machine learning.</p>
+
+                <form id="messageForm">
+
+                    <label for="message">Email Message</label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Paste an email message here..."
+                        maxlength="10000"
+                        rows="7"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="scan-button">
+                        Analyze with AI
+                    </button>
+
+                </form>
+
+                <div id="messageResult" class="result" hidden></div>
+
+            </section>
+
+            <div class="privacy">
+                🔒 No account required. No permanent storage of your submissions.
+            </div>
+
+        </div>
+
+        <section class="risk-section">
+
+            <h2>Understand Your Risk Level</h2>
+
+            <div class="risk-grid">
+
+                <div class="risk-card safe">
+                    <h3>No Risk Detected</h3>
+                    <strong>0</strong>
+                    <p>No known warning signs found.</p>
+                </div>
+
+                <div class="risk-card low">
+                    <h3>Low Risk</h3>
+                    <strong>1–24</strong>
+                    <p>Minor warning signs.</p>
+                </div>
+
+                <div class="risk-card moderate">
+                    <h3>Moderate Risk</h3>
+                    <strong>25–49</strong>
+                    <p>Some unusual characteristics.</p>
+                </div>
+
+                <div class="risk-card suspicious">
+                    <h3>Suspicious</h3>
+                    <strong>50–74</strong>
+                    <p>Multiple potential risk indicators.</p>
+                </div>
+
+                <div class="risk-card high">
+                    <h3>High Risk</h3>
+                    <strong>75–100</strong>
+                    <p>Strong potential threat indicators.</p>
+                </div>
+
+                <div class="risk-card unknown">
+                    <h3>Unverified</h3>
+                    <strong>N/A</strong>
+                    <p>Insufficient verification information.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="features">
+
+            <h2>How EmailGuard AI Protects You</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <span>🌐</span>
+                    <h3>Domain Verification</h3>
+                    <p>Checks email domains and mail server records.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🤖</span>
+                    <h3>Machine Learning</h3>
+                    <p>Analyzes email messages for potential spam patterns.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🔍</span>
+                    <h3>Threat Detection</h3>
+                    <p>Identifies disposable emails and suspicious domain patterns.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🔒</span>
+                    <h3>Privacy First</h3>
+                    <p>No passwords, email account access or permanent submission storage.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>EmailGuard AI</h3>
+
+        <p>Making digital communication safer through innovation.</p>
+
+        <p class="disclaimer">
+            Educational AI prototype. Risk assessments are estimates
+            and do not guarantee email safety.
+        </p>
+
+        <p>© 2026 EmailGuard AI | AI Innovation Challenge</p>
+    </footer>
+
+</body>
+</html>
