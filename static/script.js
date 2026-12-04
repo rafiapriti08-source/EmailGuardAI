@@ -214,9 +214,11 @@ document.getElementById("messageForm").addEventListener(
 
             output.textContent = "";
 
-            const color = getRiskColor(data.result);
+            const color = data.assessment === "Sensitive information requested"
+                ? getRiskColor("High Risk") : getRiskColor(data.result);
 
-            const title = addElement(output, "h3", data.result);
+            const title = addElement(output, "h3", data.assessment);
+            addElement(output, "p", data.evidence);
             title.style.color = color;
 
             showScore(

@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, jsonify
 from detector import check_email
 from pathlib import Path
 import pickle
+import re
 
 app = Flask(__name__)
 
@@ -24,6 +25,8 @@ def home():
 @app.route("/check-email", methods=["POST"])
 def scan_email():
     data = request.get_json(silent=True) or {}
+    if not isinstance(data, dict):
+        return jsonify({"error": "Expected a JSON object."}), 400
     email = data.get("email", "")
 
     if not isinstance(email, str):
@@ -45,6 +48,8 @@ def scan_email():
 @app.route("/check-message", methods=["POST"])
 def scan_message():
     data = request.get_json(silent=True) or {}
+    if not isinstance(data, dict):
+        return jsonify({"error": "Expected a JSON object."}), 400
     message = data.get("message", "")
 
     if not isinstance(message, str):
@@ -78,11 +83,27 @@ def scan_message():
             "Always verify the sender."
         )
 
+    # Flag direct requests for credentials independently of the SMS model.
+    request_pattern = (
+        r"(?:^|[.!?]\s+|\bplease\s+)(?:reply with|send|share)\s+"
+        r"(?:(?:me|us)\s+)?(?:your|the)\s+"
+        r"(?:password|one[- ]time code|verification code)\b"
+    )
+    credential_request = re.search(request_pattern, message, re.IGNORECASE)
+    assessment = "Possible spam" if prediction == "spam" else "No strong spam pattern"
+    evidence = "The classifier compares wording with its SMS spam training examples."
+    if credential_request:
+        assessment = "Sensitive information requested"
+        evidence = "The wording asks the reader to send a password or sign-in code."
+        recommendation = "Keep the information private. Check the request through the organization’s official app or a saved bookmark."
+
     return jsonify({
         "result": result,
+        "assessment": assessment,
+        "evidence": evidence,
         "score": score,
         "recommendation": recommendation,
-        "note": "Experimental AI model. Results are not guaranteed."
+        "note": "This text check cannot authenticate a sender or inspect links."
     })
 
 
