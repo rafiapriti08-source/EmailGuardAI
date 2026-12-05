@@ -5,9 +5,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AI-powered email and spam risk detection">
+
     <title>EmailGuard AI</title>
+
     <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/screenshot.css">
+
     <script src="/static/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js" defer></script>
+    <script src="/static/warnings.js" defer></script>
+    <script src="/static/screenshot.js" defer></script>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tabs .tab {
+            flex: 1;
+        }
+
+        .screenshot-scanner {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        @media (max-width: 600px) {
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -20,6 +55,7 @@
     <main>
 
         <section class="hero">
+
             <span class="tag">AI-Powered Cybersecurity</span>
 
             <h1>Think Before You Trust.</h1>
@@ -28,19 +64,28 @@
                 Detect suspicious email addresses, potential scams,
                 spam and phishing threats with intelligent risk analysis.
             </p>
+
         </section>
 
         <div class="scanner-container">
 
             <div class="tabs">
-                <button class="tab active" id="emailTab">
+
+                <button class="tab active" id="emailTab" type="button">
                     Email Address Scanner
                 </button>
 
-                <button class="tab" id="messageTab">
+                <button class="tab" id="messageTab" type="button">
                     AI Message Scanner
                 </button>
+
+                <button class="tab" id="screenshotTab" type="button">
+                    Screenshot Scanner
+                </button>
+
             </div>
+
+            <!-- Email Address Scanner -->
 
             <section id="emailScanner">
 
@@ -70,11 +115,16 @@
 
             </section>
 
+            <!-- AI Message Scanner -->
+
             <section id="messageScanner" hidden>
 
                 <h2>AI Spam and Scam Detection</h2>
 
-                <p>Analyze suspicious email messages using machine learning.</p>
+                <p>
+                    Analyze suspicious email messages using machine learning.
+                    Remove private information before submitting.
+                </p>
 
                 <form id="messageForm">
 
@@ -98,11 +148,193 @@
 
             </section>
 
+            <!-- Screenshot Scanner -->
+
+            <section id="screenshotScanner" class="screenshot-scanner" hidden>
+
+                <h2>Screenshot Scanner</h2>
+
+                <p>
+                    Analyze a suspicious email without manually copying
+                    its address or message.
+                </p>
+
+                <div class="safety-notice">
+                    ⚠️ Never click suspicious links or download attachments.
+                    Remove sensitive information from screenshots before scanning.
+                </div>
+
+                <label for="screenshotInput">
+                    Select an email screenshot
+                </label>
+
+                <input
+                    type="file"
+                    id="screenshotInput"
+                    accept="image/png,image/jpeg"
+                >
+
+                <img
+                    id="screenshotPreview"
+                    alt="Screenshot preview"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    id="extractButton"
+                    class="scan-button">
+                    Extract Text
+                </button>
+
+                <p id="ocrStatus" role="status"></p>
+
+                <div id="extractedContent" hidden>
+
+                    <label for="extractedEmail">
+                        Detected Email Address
+                    </label>
+
+                    <input type="email" id="extractedEmail">
+
+                    <label for="extractedMessage">
+                        Review Extracted Message
+                    </label>
+
+                    <textarea
+                        id="extractedMessage"
+                        rows="7"
+                        maxlength="10000"
+                    ></textarea>
+
+                    <p>
+                        Verify the extracted sender address and message.
+                        Remove any private information before analysis.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="analyzeScreenshot"
+                        class="scan-button">
+                        Analyze Reviewed Text
+                    </button>
+
+                </div>
+
+                <div id="screenshotResult" class="result" hidden></div>
+
+                <p class="privacy">
+                    🔒 Screenshot recognition runs in your browser.
+                    Only reviewed text is submitted to our analysis server.
+                </p>
+
+            </section>
+
             <div class="privacy">
-                🔒 No account required. No permanent storage of your submissions.
+                🔒 No account required. Our application is designed
+                not to permanently store your submissions.
             </div>
 
         </div>
+
+        <!-- CUNY Student Safety Center -->
+
+        <section class="features">
+
+            <h2>CUNY Student Safety Center</h2>
+
+            <p>
+                Received a suspicious email? Verify and report it
+                through official college resources.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <span>🛡️</span>
+
+                    <h3>CUNY Cybersecurity</h3>
+
+                    <p>
+                        Official cybersecurity awareness and phishing guidance.
+                    </p>
+
+                    <a href="https://www.cuny.edu/about/administration/offices/cis/information-security/national-cyber-security-awareness-month/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit Official Resource
+                    </a>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <span>🏫</span>
+
+                    <h3>BMCC</h3>
+
+                    <p>
+                        Learn how to identify and report phishing emails.
+                    </p>
+
+                    <a href="https://www.bmcc.cuny.edu/irt/security/phishing/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        BMCC Phishing Support
+                    </a>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <span>🔒</span>
+
+                    <h3>John Jay College</h3>
+
+                    <p>
+                        Contact the IT Help Desk to report suspicious messages.
+                    </p>
+
+                    <a href="mailto:helpdesk@jjay.cuny.edu">
+                        Contact IT Help Desk
+                    </a>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <span>📢</span>
+
+                    <h3>City College</h3>
+
+                    <p>
+                        Read official cybersecurity alerts and scam warnings.
+                    </p>
+
+                    <a href="https://www.ccny.cuny.edu/it/security_announcements"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Security Alerts
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="safety-notice">
+
+                Using CUNY Outlook? Use the Report Phish button,
+                if available, to report suspicious emails directly.
+
+                If you have already shared sensitive information,
+                contact your college's IT department immediately.
+
+            </div>
+
+        </section>
+
+        <!-- Risk Categories -->
 
         <section class="risk-section">
 
@@ -113,7 +345,7 @@
                 <div class="risk-card safe">
                     <h3>No Risk Detected</h3>
                     <strong>0</strong>
-                    <p>No known warning signs found.</p>
+                    <p>No known warning signs found. Safety is not guaranteed.</p>
                 </div>
 
                 <div class="risk-card low">
@@ -150,34 +382,87 @@
 
         </section>
 
+        <!-- Application Features -->
+
         <section class="features">
 
-            <h2>How EmailGuard AI Protects You</h2>
+            <h2>How EmailGuard AI Helps You</h2>
 
             <div class="feature-grid">
 
                 <div class="feature-card">
+
                     <span>🌐</span>
+
                     <h3>Domain Verification</h3>
-                    <p>Checks email domains and mail server records.</p>
+
+                    <p>
+                        Checks email domains and mail server records.
+                    </p>
+
                 </div>
 
                 <div class="feature-card">
+
                     <span>🤖</span>
+
                     <h3>Machine Learning</h3>
-                    <p>Analyzes email messages for potential spam patterns.</p>
+
+                    <p>
+                        Analyzes email messages for potential spam patterns.
+                    </p>
+
                 </div>
 
                 <div class="feature-card">
+
                     <span>🔍</span>
+
                     <h3>Threat Detection</h3>
-                    <p>Identifies disposable emails and suspicious domain patterns.</p>
+
+                    <p>
+                        Identifies disposable emails and suspicious domain patterns.
+                    </p>
+
                 </div>
 
                 <div class="feature-card">
+
+                    <span>📷</span>
+
+                    <h3>Screenshot Recognition</h3>
+
+                    <p>
+                        Automatically extracts visible email addresses
+                        and message text from screenshots using OCR.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <span>⚠️</span>
+
+                    <h3>Warning Signs</h3>
+
+                    <p>
+                        Highlights common suspicious message patterns,
+                        including banking requests and urgent deadlines.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
                     <span>🔒</span>
+
                     <h3>Privacy First</h3>
-                    <p>No passwords, email account access or permanent submission storage.</p>
+
+                    <p>
+                        No email account access required.
+                        Review and remove sensitive information before analysis.
+                    </p>
+
                 </div>
 
             </div>
@@ -187,17 +472,77 @@
     </main>
 
     <footer>
+
         <h3>EmailGuard AI</h3>
 
-        <p>Making digital communication safer through innovation.</p>
+        <p>Built by students. Designed for students.</p>
+
+        <p>Developed by The Firewall for the CUNY community.</p>
 
         <p class="disclaimer">
-            Educational AI prototype. Risk assessments are estimates
-            and do not guarantee email safety.
+            Educational AI prototype. OCR and AI predictions may
+            contain errors. Risk assessments are estimates and
+            do not guarantee email safety.
         </p>
 
         <p>© 2026 EmailGuard AI | AI Innovation Challenge</p>
+
     </footer>
+
+    <!-- Scanner Tab Navigation -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const scannerTabs = [
+                {
+                    button: document.getElementById("emailTab"),
+                    section: document.getElementById("emailScanner")
+                },
+                {
+                    button: document.getElementById("messageTab"),
+                    section: document.getElementById("messageScanner")
+                },
+                {
+                    button: document.getElementById("screenshotTab"),
+                    section: document.getElementById("screenshotScanner")
+                }
+            ];
+
+            function showScanner(index) {
+
+                scannerTabs.forEach(function (scanner, i) {
+
+                    scanner.section.hidden = i !== index;
+
+                    scanner.button.classList.toggle(
+                        "active",
+                        i === index
+                    );
+
+                    scanner.button.setAttribute(
+                        "aria-pressed",
+                        String(i === index)
+                    );
+
+                });
+
+            }
+
+            scannerTabs.forEach(function (scanner, index) {
+
+                scanner.button.addEventListener("click", function () {
+                    showScanner(index);
+                });
+
+            });
+
+            showScanner(0);
+
+        });
+
+    </script>
 
 </body>
 </html>

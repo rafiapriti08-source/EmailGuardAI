@@ -1,0 +1,119 @@
+
+.screenshot-scanner {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #334155;
+}
+
+.safety-notice {
+    background: #302619;
+    border: 1px solid #92400e;
+    border-left: 4px solid #f59e0b;
+    color: #fcd34d;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 18px 0;
+}
+
+#screenshotInput {
+    padding: 25px 15px;
+    border: 2px dashed #475569;
+    background: #080f1f;
+    cursor: pointer;
+}
+
+#screenshotInput:hover {
+    border-color: #38bdf8;
+}
+
+#screenshotInput::file-selector-button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+#screenshotPreview {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 20px auto;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+#ocrStatus {
+    text-align: center;
+    color: #38bdf8;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#extractedContent {
+    background: #080f1f;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#extractedContent p {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#screenshotResult h4 {
+    color: #38bdf8;
+    margin: 15px 0;
+}
+
+.screenshot-scanner .privacy {
+    color: #86efac;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+    #extractedContent {
+        padding: 12px;
+    }
+
+    #screenshotInput {
+        font-size: 13px;
+    }
+}
+
+.feature-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #0c4a6e;
+    color: #e0f2fe;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.feature-card a:hover {
+    background: #0284c7;
+    color: white;
+}
+
+.features > p {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+.screenshot-scanner [hidden] {
+    display: none !important;
+}
